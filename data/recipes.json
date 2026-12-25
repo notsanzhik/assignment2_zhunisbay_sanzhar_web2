@@ -1,0 +1,44 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Tomato Salad",
+    "difficulty": "easy",
+    "cuisine": "Italian",
+    "cookingTime": 10,
+    "createdAt": "2026-12-25T12:00:00.000Z",
+    "updatedAt": "2026-12-25T12:00:00.000Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "name": "Pumpkin Soup",
+    "difficulty": "easy",
+    "cookingTime": 25,
+    "createdAt": "2026-12-25T12:00:00.000Z",
+    "updatedAt": "2026-12-25T12:00:00.000Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "name": "Chicken Pilaf",
+    "difficulty": "medium",
+    "cookingTime": 45,
+    "createdAt": "2026-12-25T12:00:00.000Z",
+    "updatedAt": "2026-12-25T12:00:00.000Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "name": "Mushroom Risotto",
+    "difficulty": "medium",
+    "cuisine": "Italian",
+    "cookingTime": 40,
+    "createdAt": "2026-12-25T12:00:00.000Z",
+    "updatedAt": "2026-12-25T12:00:00.000Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "name": "Beef Wellington",
+    "difficulty": "hard",
+    "cookingTime": 120,
+    "createdAt": "2026-12-25T12:00:00.000Z",
+    "updatedAt": "2026-12-25T12:00:00.000Z"
+  }
+]

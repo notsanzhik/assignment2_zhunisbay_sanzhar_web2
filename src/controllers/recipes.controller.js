@@ -38,4 +38,12 @@ async function patchRecipe(req, res) {
   return updateRecipe(req, res, true);
 }
 
-module.exports = { listRecipes, getRecipe, createRecipe, replaceRecipe, patchRecipe };
+async function deleteRecipe(req, res) {
+  const deleted = await model.deleteRecipe(req.params.id);
+  if (!deleted) {
+    return res.status(404).json({ error: { status: 404, message: 'Recipe not found' } });
+  }
+  res.status(204).end();
+}
+
+module.exports = { listRecipes, getRecipe, createRecipe, replaceRecipe, patchRecipe, deleteRecipe };

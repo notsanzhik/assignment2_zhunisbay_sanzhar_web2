@@ -87,4 +87,13 @@ async function updateRecipe(id, fields, partial) {
   });
 }
 
-module.exports = { listRecipes, getRecipeById, validateRecipe, createRecipe, updateRecipe };
+async function deleteRecipe(id) {
+  return changeRecipes(recipes => {
+    const index = recipes.findIndex(recipe => recipe.id === id);
+    if (index === -1) return null;
+    recipes.splice(index, 1);
+    return true;
+  });
+}
+
+module.exports = { listRecipes, getRecipeById, validateRecipe, createRecipe, updateRecipe, deleteRecipe };
