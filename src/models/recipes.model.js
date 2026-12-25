@@ -55,6 +55,7 @@ async function changeRecipes(change) {
   const operation = pendingWrite.then(async () => {
     const recipes = await listRecipes();
     const result = change(recipes);
+    if (result === null) return null;
     const tempFile = `${dataFile}.tmp`;
     await writeFile(tempFile, `${JSON.stringify(recipes, null, 2)}\n`, 'utf8');
     await rename(tempFile, dataFile);
@@ -73,4 +74,17 @@ async function createRecipe(fields) {
   });
 }
 
-module.exports = { listRecipes, getRecipeById, validateRecipe, createRecipe };
+async function updateRecipe(id, fields, partial) {
+  return changeRecipes(recipes => {
+    const index = recipes.findIndex(recipe => recipe.id === id);
+    if (index === -1) return null;
+
+    const current = recipes[index];
+    const base = partial ? current : { id: current.id, createdAt: current.createdAt };
+    const updated = { ...base, ...fields, updatedAt: new Date().toISOString() };
+    recipes[index] = updated;
+    return updated;
+  });
+}
+
+module.exports = { listRecipes, getRecipeById, validateRecipe, createRecipe, updateRecipe };

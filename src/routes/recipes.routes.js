@@ -10,4 +10,7 @@ router.get('/:id', controller.getRecipe);
 
 router.post('/', validate(validateRecipe), controller.createRecipe);
 
+router.put('/:id', validate(validateRecipe), controller.replaceRecipe);
+router.patch('/:id', validate(validateRecipe, true), controller.patchRecipe);
+
 module.exports = router;

@@ -22,4 +22,20 @@ async function createRecipe(req, res) {
   res.status(201).set('Location', `${req.baseUrl}/${recipe.id}`).json({ data: recipe });
 }
 
-module.exports = { listRecipes, getRecipe, createRecipe };
+async function updateRecipe(req, res, partial) {
+  const recipe = await model.updateRecipe(req.params.id, req.validatedBody, partial);
+  if (!recipe) {
+    return res.status(404).json({ error: { status: 404, message: 'Recipe not found' } });
+  }
+  res.json({ data: recipe });
+}
+
+async function replaceRecipe(req, res) {
+  return updateRecipe(req, res, false);
+}
+
+async function patchRecipe(req, res) {
+  return updateRecipe(req, res, true);
+}
+
+module.exports = { listRecipes, getRecipe, createRecipe, replaceRecipe, patchRecipe };
